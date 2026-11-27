@@ -15,3 +15,4 @@ for(const sessionId of ["sess_A","sess_B"]) {
 }
 document.getElementById("dark").onclick=()=>{for(const entry of bridges){entry.context={...entry.context,theme:entry.context.theme==="dark"?"light":"dark"};entry.bridge.setHostContext(entry.context);}};
 document.getElementById("english").onclick=()=>{for(const entry of bridges){entry.context={...entry.context,locale:"en-US"};entry.bridge.setHostContext(entry.context);}};
+document.getElementById("russian").onclick=()=>{for(const entry of bridges){entry.context={...entry.context,locale:"ru-RU"};entry.bridge.setHostContext(entry.context);}};

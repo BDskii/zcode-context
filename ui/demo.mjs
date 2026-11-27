@@ -5,7 +5,7 @@ function elements(i) {
   const first={step:1,turn:1},entered=j=>({step:j+2,turn:j+1<4?1:2});
   const list=[{key:"message:0",role:"system",title:"You are a demo coding agent",estimatedTokens:1800,entered:first},
     ...["Read","Edit","Bash","Grep","Glob","Write","TodoWrite","WebFetch","mcp__browser__open"].map((name,j)=>({key:"tool:"+j,role:"schema",title:name,toolName:name,subtitle:name+" demo schema",estimatedTokens:600+j*90,callCount:[4,1,2,1,0,0,0,0,1][j]})),
-    {key:"message:1",role:"user",title:"检查缓存过期逻辑",estimatedTokens:40,entered:first}];
+    {key:"message:1",role:"user",title:"Проверка логики истечения кеша",estimatedTokens:40,entered:first}];
   for(let j=0;j<i;j++)list.push({key:"message:"+(2+j*2),role:"assistant",chip:"Read",title:"src/demo-"+j+".ts",estimatedTokens:30,entered:entered(j)},
     {key:"message:"+(3+j*2),role:"tool",chip:"Read",entered:entered(j),title:"src/demo-"+j+".ts",estimatedTokens:j>=i-3||i<6?Math.round(toolSize(i)/Math.max(1,Math.min(i,3))):0,status:"ok",lines:120});
   return list.filter(x=>x.estimatedTokens>0).map(x=>({chars:x.estimatedTokens*4,preview:x.title,status:null,chip:null,subtitle:null,lines:1,...x}));
@@ -16,7 +16,7 @@ const steps=Array.from({length:count},(_,i)=>{
   const total=composition.buckets.reduce((n,b)=>n+b.estimatedTokens,0);
   return {key:String(i).padStart(24,"a"),requestId:"demo_"+i,attempt:1,startedAt:now-(count-i)*45000,turnId:i<4?"t1":"t2",step:i+1,turn:i<4?1:2,
     querySource:"main_turn",complete:true,model:{modelId:"demo-model"},usage:{inputTokens:Math.round(total*1.04),outputTokens:120+i*20,cacheReadTokens:Math.round(total*0.9)},
-    composition,userPreview:i<4?"检查缓存过期逻辑":"修复它并补一个测试",responseCalls:[{name:"Read",title:"src/demo-"+i+".ts"}],responseCallCount:1,
+    composition,userPreview:i<4?"Проверка логики истечения кеша":"Исправь это и добавь тест",responseCalls:[{name:"Read",title:"src/demo-"+i+".ts"}],responseCallCount:1,
     responsePreview:"",hasResponse:true,list,total};
 });
 for(const [i,s] of steps.entries()) {
@@ -29,7 +29,7 @@ const view=s=>{const {list,total,...rest}=s;return rest;};
 const group=list=>{const out={};for(const x of list){const g=out[x.role]??={count:0,items:[]};g.count++;if(g.items.length<40)g.items.push(x);}return out;};
 export function demoCall(name,args) {
   if(name==="get_context_summary"&&args.eventDetail)return {sessionId:"sess_demo",eventDetail:{id:args.eventDetail,messageCount:3,listedMessages:3,itemCount:3,tokens:5200,
-    items:[{role:"user",chip:null,title:"检查缓存过期逻辑",tokens:20},{role:"tool",chip:"Read",title:"src/demo-0.ts",tokens:4400},{role:"assistant",chip:null,title:"Reading the cache module first.",tokens:780}]}};
+    items:[{role:"user",chip:null,title:"Проверка логики истечения кеша",tokens:20},{role:"tool",chip:"Read",title:"src/demo-0.ts",tokens:4400},{role:"assistant",chip:null,title:"Reading the cache module first.",tokens:780}]}};
   if(name==="get_context_summary"&&args.revision==="demo")return {sessionId:"sess_demo",revision:"demo",unchanged:true};
   if(name==="get_context_summary")return {sessionId:"sess_demo",revision:"demo",trajectories:steps.map(view),trajectory:{coverage:[]},history:{loadedCount:count,hasOlder:false},
     usage:{available:true,totals:{requestCount:count,inputTokens:steps.reduce((n,s)=>n+s.usage.inputTokens,0),outputTokens:steps.reduce((n,s)=>n+s.usage.outputTokens,0),cacheHitRate:0.9},
