@@ -21,7 +21,7 @@
 
 <br>
 
-[Features](#what-it-answers) &nbsp;·&nbsp; [Context events](#context-events) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Reading the numbers](#reading-the-numbers) &nbsp;·&nbsp; [How it works](#how-it-works-and-privacy) &nbsp;·&nbsp; [Development](#development) &nbsp;·&nbsp; [**简体中文**](README.md)
+[Features](#what-it-answers) &nbsp;·&nbsp; [Context events](#context-events) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Reading the numbers](#reading-the-numbers) &nbsp;·&nbsp; [How it works](#how-it-works-and-privacy) &nbsp;·&nbsp; [Development](#development) &nbsp;·&nbsp; [简体中文](README.zh-CN.md) &nbsp;·&nbsp; [Русский](README.md)
 
 </div>
 
